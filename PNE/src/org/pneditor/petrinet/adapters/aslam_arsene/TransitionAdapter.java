@@ -2,7 +2,7 @@ package org.pneditor.petrinet.adapters.aslam_arsene;
 
 import org.pneditor.petrinet.AbstractTransition;
 
-import org.pneditor.petrinet.models.aslam_arsene.Transition;
+import petri.Transition;
 
 /**
  * Adapte une Transition de notre modèle à l'{@link AbstractTransition} attendue par PNE.

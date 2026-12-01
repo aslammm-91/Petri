@@ -71,7 +71,7 @@ public class PetriNetAdapter extends PetriNetInterface {
         } catch (IllegalArgumentException e) {
             throw new UnimplementedCaseException(e.getMessage());
         }
-        return new ArcAdapter(arc, source, destination, ArcAdapter.Type.REGULAR);
+        return new ArcAdapter(arc, source, destination);
     }
 
     @Override
