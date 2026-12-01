@@ -10,6 +10,8 @@ import org.pneditor.petrinet.UnimplementedCaseException;
 import petri.Arc;
 import petri.ArcEntrant;
 import petri.ArcSortant;
+import petri.ArcVideur;
+import petri.ArcZero;
 import petri.Place;
 import petri.ReseauPetri;
 import petri.Transition;
@@ -54,6 +56,11 @@ public class PetriNetAdapter extends PetriNetInterface {
             throw new UnimplementedCaseException("Un arc régulier doit relier une place et une transition.");
         }
 
+        return registerArc(arc, source, destination);
+    }
+
+    private AbstractArc registerArc(Arc arc, AbstractNode source, AbstractNode destination)
+            throws UnimplementedCaseException {
         if (!reseau.getPlaces().contains(arc.getPlace())
                 || !reseau.getTransitions().contains(arc.getTransition())) {
             throw new UnimplementedCaseException("Les deux extrémités doivent appartenir à ce réseau.");
@@ -70,39 +77,50 @@ public class PetriNetAdapter extends PetriNetInterface {
     @Override
     public AbstractArc addInhibitoryArc(AbstractPlace place, AbstractTransition transition)
             throws UnimplementedCaseException {
-        // TODO : arc inhibiteur = ArcZero
-        return null;
+        if (!(place instanceof PlaceAdapter) || !(transition instanceof TransitionAdapter)) {
+            throw new UnimplementedCaseException("Un arc inhibiteur doit relier une place à une transition du modèle.");
+        }
+
+        Place modelPlace = ((PlaceAdapter) place).getPlace();
+        Transition modelTransition = ((TransitionAdapter) transition).getTransition();
+        return registerArc(new ArcZero(modelPlace, modelTransition), place, transition);
     }
 
     @Override
     public AbstractArc addResetArc(AbstractPlace place, AbstractTransition transition)
             throws UnimplementedCaseException {
-        // TODO : arc reset = ArcVideur
-        return null;
+        if (!(place instanceof PlaceAdapter) || !(transition instanceof TransitionAdapter)) {
+            throw new UnimplementedCaseException("Un arc reset doit relier une place à une transition du modèle.");
+        }
+
+        Place modelPlace = ((PlaceAdapter) place).getPlace();
+        Transition modelTransition = ((TransitionAdapter) transition).getTransition();
+        return registerArc(new ArcVideur(modelPlace, modelTransition), place, transition);
     }
 
     @Override
     public void removePlace(AbstractPlace place) {
-        reseau.removePlace(place);
+        reseau.removePlace(((PlaceAdapter) place).getPlace());
     }
 
     @Override
     public void removeTransition(AbstractTransition transition) {
-        reseau.removeTransition(transition);
+        reseau.removeTransition(((TransitionAdapter) transition).getTransition());
     }
 
     @Override
     public void removeArc(AbstractArc arc) {
-        reseau.removeArc(arc);
+        reseau.removeArc(((ArcAdapter) arc).getArc());
     }
 
     @Override
     public boolean isEnabled(AbstractTransition transition) {
-        return transition.isFireable();
+        return ((TransitionAdapter) transition).getTransition().isFireable();
     }
 
     @Override
     public void fire(AbstractTransition transition) {
-        // TODO : correspond à step(t)
+        Transition modelTransition = ((TransitionAdapter) transition).getTransition();
+        reseau.step(modelTransition);
     }
 }
