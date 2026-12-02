@@ -18,6 +18,22 @@
     </properties>
 
     <dependencies>
+        <!-- Bibliothèques distribuées avec PNEditor -->
+        <dependency>
+            <groupId>pneditor.bundled</groupId>
+            <artifactId>default-models</artifactId>
+            <version>1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/PNE/lib/pn-imta-initial-models-and-adapters.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>pneditor.bundled</groupId>
+            <artifactId>jaxb</artifactId>
+            <version>1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/PNE/lib/javax.xml.bind.jar</systemPath>
+        </dependency>
+
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
